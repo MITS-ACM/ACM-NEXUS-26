@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sentinel - Dashboard</title>
+
+  <!-- Raleway -->
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="dashboardstyle.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="nav-left">
+    <img src="assets/logo.png" class="logo">
+  </div>
+
+  <nav class="nav-center">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="anomalies.html">Anomalies</a>
+    <a href="reports.html">Reports</a>
+  </nav>
+
+  <div class="nav-right">
+    <div class="profile-wrapper">
+      <div class="profile-icon" id="profileIcon">👤</div>
+      <div class="profile-dropdown" id="profileDropdown">
+        <button onclick="goToUserDetails()">User Details</button>
+        <button onclick="goToSettings()">Settings</button>
+        <button id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- GREETING -->
+<section class="greeting">
+  <h1>Hello, <span class="username">User!</span></h1>
+</section>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+  <!-- USER PROFILE (CLICKABLE) -->
+  <div class="card clickable-card" id="profileCard">
+    <h3>User Profile</h3>
+    <img src="assets/user.jpg" alt="User" class="profile-pic">
+    <p><strong>Name:</strong> Employee Name</p>
+    <p><strong>ID:</strong> EMP0001</p>
+    <p><strong>Department:</strong> Department Name</p>
+    <p style="opacity: 0.6; font-size: 12px;">Click to view full profile</p>
+  </div>
+
+  <!-- LOGIN HISTORY -->
+  <div class="card">
+    <h3>Login History</h3>
+    <p>Last Login: Today, 10:00 AM</p>
+    <p>Location: City, Country</p>
+    <p>Device: Browser / OS</p>
+    <p>IP: 000.000.000.000</p>
+  </div>
+
+  <!-- SECURITY ALERTS -->
+  <div class="card alert">
+    <h3>Security Alerts</h3>
+    <p>⚠ New login from unknown location</p>
+    <p>⚠ Multiple failed attempts detected</p>
+    <p>⚠ Suspicious activity detected</p>
+  </div>
+
+  <!-- RECENT ACTIVITY -->
+  <div class="card">
+    <h3>Recent Activity</h3>
+    <p>file.pdf - Viewed - 5 mins ago</p>
+    <p>report.doc - Downloaded - 20 mins ago</p>
+  </div>
+
+  <!-- RISK SCORE (Dynamic from backend) -->
+  <div class="card">
+    <h3>Risk Score</h3>
+    <div class="risk-circle" id="riskCircle">0</div>
+    <p id="riskText">Loading...</p>
+    <p id="riskExplanation">Loading explanation...</p>
+    <div id="timeline"></div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="card">
+    <h3>Actions</h3>
+    <button class="btn">✅ Confirm it was me</button>
+    <button class="btn danger">❌ Report suspicious activity</button>
+    <button class="btn">🔒 Lock account</button>
+    <button class="btn">📞 Contact IT Support</button>
+  </div>
+
+  <!-- 2FA -->
+  <div class="card">
+    <h3>2FA Status</h3>
+    <p>Status: Enabled</p>
+    <p>Last Verified: Recently</p>
+  </div>
+
+  <!-- ACTIVE SESSIONS -->
+  <div class="card">
+    <h3>Active Sessions</h3>
+    <p>Desktop - Location A</p>
+    <p>Mobile - Location B</p>
+    <button class="btn danger">Logout from all devices</button>
+  </div>
+
+  <!-- QUICK STATS -->
+  <div class="card">
+    <h3>Quick Stats</h3>
+    <p>Password changed: X days ago</p>
+    <p>Recent alerts: X</p>
+    <p>Training: Completed</p>
+  </div>
+
+  <!-- IT SUPPORT -->
+  <div class="card">
+    <h3>IT Support</h3>
+    <button class="btn">💬 Live Chat</button>
+    <button class="btn">📩 Raise Ticket</button>
+    <p>Status: No active tickets</p>
+  </div>
+
+</div>
+
+<!-- DASHBOARD JS -->
+<script src="dashboardscript.js"></script>
+</body>
+</html>
