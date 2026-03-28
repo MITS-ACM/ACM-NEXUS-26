@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --nexus-bg: #121212;
+  --nexus-surface: #1E1E1E;
+  --nexus-elevated: #2A2A2A;
+  --nexus-blue: #007BFF;
+  --nexus-crimson: #DC3545;
+  --nexus-green: #28A745;
+  --nexus-amber: #FFC107;
+  --nexus-gray: #6C757D;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--nexus-bg);
+  color: #FFFFFF;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--nexus-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #383838;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4a4a4a;
+}
+
+/* Utility animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--nexus-surface) 25%,
+    var(--nexus-elevated) 50%,
+    var(--nexus-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 123, 255, 0.15);
+}
+.glow-crimson {
+  box-shadow: 0 0 20px rgba(220, 53, 69, 0.15);
+}
+.glow-green {
+  box-shadow: 0 0 20px rgba(40, 167, 69, 0.15);
+}
