@@ -4,7 +4,8 @@ import time
 from datetime import datetime
 import pandas as pd
 
-HISTORY_FILE = "remediation_history.json"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+HISTORY_FILE = os.path.join(BASE_DIR, "remediation_history.json")
 
 def load_history():
     if os.path.exists(HISTORY_FILE):

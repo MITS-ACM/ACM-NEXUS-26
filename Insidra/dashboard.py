@@ -21,9 +21,11 @@ fast_forward = st.sidebar.button("⏩ Fast Forward")
 st.sidebar.markdown("---")
 if st.sidebar.button("🔄 Reset Demo Environment"):
     import os
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    remediation_json_path = os.path.join(BASE_DIR, "remediation_history.json")
     # Clear the persistent JSON database
-    if os.path.exists("remediation_history.json"):
-        with open("remediation_history.json", "w") as f:
+    if os.path.exists(remediation_json_path):
+        with open(remediation_json_path, "w") as f:
             f.write("[]")
     
     # Clear active session state
@@ -53,7 +55,10 @@ with st.sidebar.expander("🛡️ Exception Manager", expanded=False):
 if start or fast_forward:
 
     # Load persistent dataset instead of generating logs
-    df_raw = pd.read_csv("data/logs.csv")
+    import os
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    logs_csv_path = os.path.join(BASE_DIR, "data", "logs.csv")
+    df_raw = pd.read_csv(logs_csv_path)
     # In case data doesn't have lat/lon, attempt to add dummy ones to satisfy map (optional)
     if "lat" not in df_raw.columns:
         import numpy as np

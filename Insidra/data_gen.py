@@ -118,8 +118,11 @@ def generate_dataset():
 
 
 if __name__ == "__main__":
+    import os
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    output_path = os.path.join(BASE_DIR, "data", "logs.csv")
     df = generate_dataset()
-    df.to_csv("data/logs.csv", index=False)
+    df.to_csv(output_path, index=False)
 
     print("Dataset generated successfully!")
     print("Total records:", len(df))
