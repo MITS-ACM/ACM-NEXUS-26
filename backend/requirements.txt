@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pandas
+scikit-learn
+openai
+websockets
+python-dotenv
+pydantic
+httpx
