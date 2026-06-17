@@ -1,0 +1,9 @@
+[
+    {
+        "timestamp": "2026-03-28 09:31:17",
+        "user_id": "U9",
+        "action": "Suspend Account",
+        "platform": "Active Directory",
+        "status": "Success"
+    }
+]
